@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>WHAY</title>
+<meta name="description" content="WHAY 的个人主页 —— 影像、声音与代码。">
+<meta name="theme-color" content="#050a1e">
+<meta property="og:title" content="WHAY">
+<meta property="og:description" content="影像、声音与代码。把脑子里的画面做成能看的东西。">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/HarmonyOS_Sans_SC_Black.sub.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/HarmonyOS_Sans_SC_Medium.sub.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- 预加载 -->
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader__logo">WHAY</div>
+  <div class="preloader__num" id="preNum">00</div>
+  <div class="preloader__bar"><i id="preBar"></i></div>
+</div>
+
+<!-- 3D 舞台 -->
+<canvas class="stage" id="stage" aria-hidden="true"></canvas>
+<div class="stage-fallback" aria-hidden="true"></div>
+<div class="grid-overlay" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="noise" aria-hidden="true"></div>
+
+<!-- 自定义光标 -->
+<div class="cursor" id="cursor" aria-hidden="true"><div class="cursor__dot"></div><div class="cursor__ring"></div></div>
+
+<!-- 顶部导航 -->
+<header class="nav" id="nav">
+  <a class="nav__logo" href="#top" data-magnetic>WHAY<span class="nav__logo-dot"></span></a>
+  <nav class="nav__links" aria-label="主导航">
+    <a href="#about" data-magnetic><span>01</span>关于</a>
+    <a href="#work" data-magnetic><span>02</span>在做</a>
+    <a href="#stack" data-magnetic><span>03</span>工具</a>
+    <a href="#moments" data-magnetic><span>04</span>瞬间</a>
+    <a href="#contact" data-magnetic><span>05</span>联系</a>
+  </nav>
+  <div class="nav__meta">
+    <span class="live"><i></i>LIVE</span>
+    <time id="clock">--:--:--</time>
+    <button class="nav__burger" id="burger" aria-label="打开菜单" aria-expanded="false"><i></i><i></i></button>
+  </div>
+</header>
+
+<!-- 移动端菜单 -->
+<div class="menu" id="menu" aria-hidden="true">
+  <a href="#about"><span>01</span>关于</a>
+  <a href="#work"><span>02</span>在做</a>
+  <a href="#stack"><span>03</span>工具</a>
+  <a href="#moments"><span>04</span>瞬间</a>
+  <a href="#contact"><span>05</span>联系</a>
+</div>
+
+<!-- 侧边章节指示器 -->
+<aside class="side-index" aria-hidden="true">
+  <span id="secNow">01</span><i></i><span>05</span>
+</aside>
+
+<!-- 滚动进度 -->
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="hero">
+  <div class="hud hud--tl"><b>WHAY / 2026</b><span>个人主页 · v1.0</span></div>
+  <div class="hud hud--tr"><b id="hudClock">--:--</b><span>Asia/Shanghai</span></div>
+  <div class="hud hud--bl"><b>01 / 05</b><span>向下滚动 ↓</span></div>
+  <div class="hud hud--br"><b>● REC</b><span>影像 · 声音 · 代码</span></div>
+
+  <div class="hero__copy" data-reveal>
+    <p class="hero__kicker">你好,我是</p>
+    <h1 class="hero__title" aria-label="WHAY">
+      <span class="hero__letter" style="--i:0">W</span><span class="hero__letter" style="--i:1">H</span><span class="hero__letter" style="--i:2">A</span><span class="hero__letter" style="--i:3">Y</span>
+    </h1>
+    <p class="hero__sub">把脑子里的画面,做成能看、能听的东西。<br>影像 / 音乐 / 代码,三件事一起干。</p>
+  </div>
+
+  <div class="hero__marquee" aria-hidden="true">
+    <div class="marquee"><span>WHAY · 影像 · 声音 · 代码 · 创作档 · WHAY · 影像 · 声音 · 代码 · 创作档 · </span><span>WHAY · 影像 · 声音 · 代码 · 创作档 · WHAY · 影像 · 声音 · 代码 · 创作档 · </span></div>
+  </div>
+
+  <!-- 浮动玻璃图块(参考图式) -->
+  <figure class="tile tile--a" data-parallax="0.18" data-tilt>
+    <img src="assets/img/tile-window.webp" alt="窗边侧影" width="640" height="640" loading="lazy">
+    <figcaption><b>04</b><span>窗光</span></figcaption>
+  </figure>
+  <figure class="tile tile--b" data-parallax="-0.12" data-tilt>
+    <img src="assets/img/tile-selfie.webp" alt="戴贝雷帽的自拍" width="480" height="589" loading="lazy">
+    <figcaption><b>07</b><span>日常</span></figcaption>
+  </figure>
+
+  <a class="hero__scroll" href="#about" data-magnetic><span>SCROLL</span><i></i></a>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="sec about" id="about">
+  <header class="sec__head" data-reveal>
+    <span class="sec__no">01</span>
+    <h2 class="sec__title">关于<span class="sec__en">/ ABOUT</span></h2>
+  </header>
+  <div class="about__grid">
+    <div class="about__portrait" data-parallax="0.06">
+      <div class="about__ring"></div>
+      <img src="assets/img/whay-cutout.webp" alt="WHAY 人物抠像" width="1000" height="1216" loading="lazy" decoding="async">
+      <div class="about__glow"></div>
+    </div>
+    <div class="about__text">
+      <p class="lede" data-reveal>叫我 <b>WHAY</b> 就好。<br>一个喜欢把想法<em>做出来</em>的人。</p>
+      <p data-reveal>白天上课,晚上剪片。我对「画面怎么动起来」这件事很着迷 —— 一个转场、一段节拍、一行着色器,都能让我盯着看很久。于是索性把视频、音乐和代码放进同一条流水线:写脚本出关键帧,用 ffmpeg / NVENC 出成片,再用网页把它们串起来。</p>
+      <p data-reveal>这个页面本身就是一个样品:Three.js 的星空与玻璃,HarmonyOS Sans SC Black 的大字,还有我自己照片的抠像。全部在本地机器上完成,没有一行来自模板。</p>
+      <ul class="stats">
+        <li data-reveal><b data-count="120">0</b><span>条视频工程</span></li>
+        <li data-reveal><b data-count="8">0</b><span>GB 显存,够用</span></li>
+        <li data-reveal><b data-count="4">0</b><span>种字体字重</span></li>
+        <li data-reveal><b data-count="1">0</b><span>个原则:先做出来</span></li>
+      </ul>
+    </div>
+  </div>
+  </section>
+
+  <!-- ============ WORK ============ -->
+  <section class="sec work" id="work">
+  <header class="sec__head" data-reveal>
+    <span class="sec__no">02</span>
+    <h2 class="sec__title">在做<span class="sec__en">/ NOW</span></h2>
+  </header>
+  <div class="cards">
+    <article class="card" data-reveal data-tilt>
+      <div class="card__orb card__orb--violet"></div>
+      <span class="card__no">01</span>
+      <h3>影像</h3>
+      <p>分镜 → 关键帧 → 视频 → QC → 后期。用 ComfyUI 出镜头,用 EDL 脚本驱动重渲,每个镜头留 seed 与参数。</p>
+      <span class="card__tags">ComfyUI · ffmpeg · NVENC · EDL</span>
+    </article>
+    <article class="card" data-reveal data-tilt>
+      <div class="card__orb card__orb--amber"></div>
+      <span class="card__no">02</span>
+      <h3>声音</h3>
+      <p>旋律锁定、母带、节拍律动渲染。把一首歌拆成 MIDI 与采样,让每一个音都有它的画面。</p>
+      <span class="card__tags">YuE2 · ACE-Step · MIDI · 响度</span>
+    </article>
+    <article class="card" data-reveal data-tilt>
+      <div class="card__orb card__orb--mint"></div>
+      <span class="card__no">03</span>
+      <h3>代码</h3>
+      <p>Manim 动画、SVG 版式、Python 工程脚本,以及像这样的网页。代码是为了让创作可复现。</p>
+      <span class="card__tags">Python · Manim · Three.js · SVG</span>
+    </article>
+    <article class="card" data-reveal data-tilt>
+      <div class="card__orb card__orb--rose"></div>
+      <span class="card__no">04</span>
+      <h3>流程</h3>
+      <p>资产入库、镜头留痕、QC 闸门、经验回写。把每一次踩坑变成下一次的参数。</p>
+      <span class="card__tags">资产库 · 索引 · QC · 知识库</span>
+    </article>
+  </div>
+  </section>
+
+  <!-- ============ STACK ============ -->
+  <section class="sec stack" id="stack">
+  <header class="sec__head" data-reveal>
+    <span class="sec__no">03</span>
+    <h2 class="sec__title">工具<span class="sec__en">/ STACK</span></h2>
+  </header>
+  <div class="ticker" data-reveal>
+    <div class="ticker__row ticker__row--a"><span>ComfyUI · ffmpeg · NVENC · Manim · Three.js · Python · SVG · Photoshop · Premiere · Ableton · </span><span>ComfyUI · ffmpeg · NVENC · Manim · Three.js · Python · SVG · Photoshop · Premiere · Ableton · </span></div>
+    <div class="ticker__row ticker__row--b"><span>Qwen-Image · Wan 2.2 · SDXL · Real-ESRGAN · GGUF · Web Audio · WebGL · GLSL · ffprobe · </span><span>Qwen-Image · Wan 2.2 · SDXL · Real-ESRGAN · GGUF · Web Audio · WebGL · GLSL · ffprobe · </span></div>
+  </div>
+  <ul class="chips" data-reveal>
+    <li>HarmonyOS Sans SC</li><li>Black / Bold / Medium / Regular</li><li>本地优先</li><li>可复现</li><li>每镜头留痕</li><li>QC 闸门</li><li>省显存</li><li>交付有据</li>
+  </ul>
+  </section>
+
+  <!-- ============ MOMENTS ============ -->
+  <section class="sec moments" id="moments">
+  <header class="sec__head" data-reveal>
+    <span class="sec__no">04</span>
+    <h2 class="sec__title">瞬间<span class="sec__en">/ MOMENTS</span></h2>
+  </header>
+  <div class="gallery">
+    <figure class="shot shot--l" data-reveal data-tilt>
+      <img src="assets/img/shot-window.webp" alt="窗边侧脸,暖色阳光" width="1280" height="1540" loading="lazy">
+      <figcaption><b>窗光</b><span>下午四点,窗帘把光切成条。</span></figcaption>
+    </figure>
+    <figure class="shot" data-reveal data-tilt>
+      <img src="assets/img/shot-denim.webp" alt="牛仔外套与黑框眼镜" width="1280" height="1920" loading="lazy">
+      <figcaption><b>牛仔</b><span>灰墙前的标准像。</span></figcaption>
+    </figure>
+    <figure class="shot" data-reveal data-tilt>
+      <img src="assets/img/shot-selfie.webp" alt="贝雷帽与水手领" width="864" height="1060" loading="lazy">
+      <figcaption><b>贝雷帽</b><span>课间的随手一张。</span></figcaption>
+    </figure>
+  </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="sec contact" id="contact">
+  <header class="sec__head" data-reveal>
+    <span class="sec__no">05</span>
+    <h2 class="sec__title">联系<span class="sec__en">/ CONTACT</span></h2>
+  </header>
+  <p class="contact__big" data-reveal>有想法?<br>一起做出来。</p>
+  <div class="contact__links" data-reveal>
+    <a class="btn" href="https://github.com/Call-Me-Y" target="_blank" rel="noopener" data-magnetic>GitHub <i>↗</i></a>
+    <a class="btn" href="https://github.com/Call-Me-Y/Homepage" target="_blank" rel="noopener" data-magnetic>本页源码 <i>↗</i></a>
+  </div>
+  <p class="contact__note" data-reveal>其余联系方式请通过 GitHub 找我。</p>
+  </section>
+
+  <footer class="foot">
+    <span>© 2026 WHAY</span>
+    <span>字体 HarmonyOS Sans SC · 3D Three.js · 本地渲染</span>
+    <a href="#top" data-magnetic>回到顶部 ↑</a>
+  </footer>
+</main>
+
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
