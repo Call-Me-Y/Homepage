@@ -223,7 +223,12 @@
   </footer>
 </main>
 
-<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js"}}</script>
-<script type="module" src="assets/js/main.js"></script>
+<!-- 单文件经典脚本(IIFE),file:// 直接打开也可运行;源码见 assets/js/main.js,改完跑 tools/build.sh -->
+<script defer src="assets/js/app.js"></script>
+<script>
+  // 兜底:若脚本因任何原因没跑起来,8 秒后强制撤下预加载幕布
+  setTimeout(function(){document.body.classList.add('ready')},8000);
+</script>
+<noscript><style>.preloader,.cursor{display:none!important}[data-reveal]{opacity:1;transform:none}.hero__letter{transform:none;opacity:1}.tile{opacity:1}</style></noscript>
 </body>
 </html>

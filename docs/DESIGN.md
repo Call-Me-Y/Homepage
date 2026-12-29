@@ -4,16 +4,21 @@
 
 ## 1. 这是什么
 
-一个**纯静态**、零构建的个人主页。直接用浏览器打开 `index.html` 即可(需通过 HTTP 访问,`file://` 下 ES Module 会被浏览器拦截),或开 GitHub Pages。
+一个**纯静态**的个人主页。直接双击 `index.html`(`file://`)即可打开,也可开 GitHub Pages。
+
+页面加载的是单个经典脚本 `assets/js/app.js`(由 `main.js` + `scene.js` + Three.js 打包而来),所以不依赖 ES Module,`file://` 下也能跑。改了 `assets/js/*.js` 后执行 `bash tools/build.sh` 重新打包(需要 Node ≥ 18,首次会自动下载 esbuild)。
 
 ```
 index.html                 唯一页面
 assets/css/style.css       全部样式(含响应式 / 降低动效)
-assets/js/main.js          页面交互(预加载、光标、滚动、入场、倾斜、磁性按钮、菜单)
-assets/js/scene.js         Three.js 3D 舞台(星空 / 彩虹渐变球 / 玻璃体 / 光束)
+assets/js/app.js           实际加载的打包产物(勿手改)
+assets/js/main.js          页面交互源码(预加载、光标、滚动、入场、倾斜、磁性按钮、菜单)
+assets/js/scene.js         Three.js 3D 舞台源码(星空 / 彩虹渐变球 / 玻璃体 / 光束)
+tools/build.sh             重新打包 app.js
+tools/build_fonts.py       重新子集化字体
 assets/img/                人物照片(裁剪 / 抠像后)与 favicon
 assets/fonts/              HarmonyOS Sans SC 子集(Black / Bold / Medium / Regular,woff2)
-vendor/three/              Three.js r188(本地 vendored,MIT,见同目录 LICENSE)
+vendor/three/              Three.js r188 源(打包用,MIT,见同目录 LICENSE)
 docs/                      本说明与预览图
 ```
 
